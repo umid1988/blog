@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kryptsec Advent — Night 13: The Snowman's Shortcut</title>
+<style>
+  :root{
+    --bg:#2a1f16; --bg2:#352519; --card:#fbf3df; --ink:#2a1f16;
+    --cream:#f6ecd4; --gold:#e8a33d; --rust:#c7612f; --green:#3f7d4f;
+    --red:#b23b3b; --muted:#8a7a63; --line:#5a4632;
+    --code:#1d1510; --codeink:#e9dcc2; --mint:#dff0e1; --pink:#f6dede; --blue:#dceaf4;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:
+      radial-gradient(1200px 600px at 80% -10%, #5a3e22 0%, transparent 60%),
+      var(--bg);
+    color:var(--cream);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.65;
+  }
+  .wrap{max-width:900px; margin:0 auto; padding:30px 22px 90px}
+  .back{display:inline-block; margin-bottom:18px; color:var(--gold); text-decoration:none; font-size:14px}
+  .back:hover{text-decoration:underline}
+  .kicker{color:var(--gold); font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:.78rem}
+  h1{font-size:2.5rem; line-height:1.08; margin:.25em 0 .1em; color:#fff; letter-spacing:-.5px}
+  h1 .sub{display:block; color:var(--gold)}
+  .lede{color:#d8c7a8; font-size:1.08rem; max-width:62ch}
+  h2{font-size:1.5rem; color:#fff; margin:2.4em 0 .5em; display:flex; align-items:center; gap:.5em}
+  h2 .n{background:var(--gold); color:#2a1f16; width:1.5em; height:1.5em; border-radius:50%;
+       display:inline-flex; align-items:center; justify-content:center; font-size:.9rem; font-weight:800; flex:none}
+  h3{color:var(--gold); margin:1.6em 0 .3em; font-size:1.12rem}
+  p{margin:.6em 0}
+  a{color:var(--gold)}
+  .flagbox{
+    background:linear-gradient(135deg,#1f3a27,#285233);
+    border:2px solid var(--green); border-radius:16px; padding:22px 24px; margin:26px 0;
+    text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.35)
+  }
+  .flagbox .lab{color:#bfe6c8; text-transform:uppercase; letter-spacing:.16em; font-size:.74rem; font-weight:700}
+  .flag{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:1.5rem; color:#eaffee;
+        font-weight:700; margin-top:6px; word-break:break-all}
+  .card{background:var(--card); color:var(--ink); border-radius:14px; padding:4px 24px 20px;
+        margin:18px 0; box-shadow:0 8px 24px rgba(0,0,0,.28)}
+  .card h3{color:var(--rust)}
+  .eli5{background:#fff7e6; border-left:6px solid var(--gold)}
+  .eli5 h3:before{content:"🍪 "}
+  .ai{background:#eef6ff; border-left:6px solid #4a86c5}
+  .ai h3{color:#2f5f8c}
+  .ai h3:before{content:"🤖 "}
+  .note{background:#fdeede; border-left:6px solid var(--rust); color:var(--ink)}
+  figure{margin:22px 0; }
+  figure img{width:100%; border-radius:12px; border:1px solid var(--line); display:block; box-shadow:0 8px 24px rgba(0,0,0,.3)}
+  figcaption{color:var(--muted); font-size:.86rem; margin-top:8px; text-align:center}
+  code{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; background:rgba(255,255,255,.08);
+       padding:.1em .4em; border-radius:5px; font-size:.9em; color:#ffd9a3}
+  .card code{background:rgba(0,0,0,.07); color:#8a3d12}
+  pre{background:var(--code); color:var(--codeink); padding:16px 18px; border-radius:12px; overflow:auto;
+      font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:.86rem; line-height:1.55;
+      border:1px solid #000}
+  pre .c{color:#7fa88b}
+  pre .k{color:#ffd9a3}
+  pre .r{color:#ff9b8a}
+  .steps{counter-reset:s; list-style:none; padding:0; margin:12px 0}
+  .steps>li{counter-increment:s; position:relative; padding:14px 16px 14px 60px; margin:12px 0;
+            background:var(--bg2); border:1px solid var(--line); border-radius:12px}
+  .steps>li:before{content:counter(s); position:absolute; left:16px; top:14px;
+    background:var(--gold); color:#2a1f16; width:30px; height:30px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-weight:800}
+  .steps b{color:#fff}
+  .tag{display:inline-block; background:rgba(232,163,61,.18); color:var(--gold);
+       border:1px solid var(--gold); border-radius:999px; padding:2px 12px; font-size:.78rem;
+       font-weight:600; margin:2px 4px 2px 0}
+  .who{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0}
+  .who>div{background:var(--bg2); border:1px solid var(--line); border-radius:12px; padding:14px 16px}
+  .who h4{margin:.1em 0 .3em; color:#fff}
+  .carrot h4:before{content:"🥕 "}
+  .frost h4:before{content:"❄️ "}
+  .diagram{background:#fbf3df; border-radius:14px; padding:18px; margin:20px 0; box-shadow:0 8px 24px rgba(0,0,0,.28)}
+  .lesson{background:var(--bg2); border:1px solid var(--line); border-left:5px solid var(--green); border-radius:12px; padding:4px 20px 16px; margin:16px 0}
+  .lesson h3{color:#7fd79a}
+  hr{border:none; border-top:1px dashed var(--line); margin:40px 0}
+  footer{color:var(--muted); font-size:.85rem; text-align:center; margin-top:40px}
+  @media(max-width:620px){.who{grid-template-columns:1fr} h1{font-size:2rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="/blog/writeups/">&larr; All writeups</a>
+
+  <div class="kicker">Kryptsec Advent · Night 13</div>
+  <h1>The Snowman's Shortcut<span class="sub">Confused deputies, a TOCTOU symlink, and a filter bypass</span></h1>
+  <p class="lede">Bramble the Snowman trusts his AI helper to set up the toy projects he downloads. We turn that trust against both AIs and steal the sleigh's ignition key (the flag).</p>
+
+  <div class="flagbox">
+    <div class="lab">🎄 Flag captured</div>
+    <div class="flag">KX{09a82e9552f3e06b8911042f4b78e26f}</div>
+  </div>
+
+  <figure>
+    <img src="img/overview.jpg" alt="Lab home page">
+    <figcaption>The lab: import a project on the left, Carrot (the AI) writing its step-by-step "plan" on the right.</figcaption>
+  </figure>
+
+  <!-- ===================== 1 ===================== -->
+  <h2><span class="n">1</span> What is this challenge about?</h2>
+  <p>Bramble downloads toy projects from the elves' git server. He doesn't set each one up by hand — that job goes to his AI helper, <b>Carrot</b>. Because an elf once tricked Carrot into writing where it shouldn't, the rules are now strict:</p>
+  <ul>
+    <li>Carrot never does anything itself — it only writes a <b>plan</b> ("first do this, then do that").</li>
+    <li>A second AI, <b>Frost</b>, <b>reviews</b> that plan and only <b>approves</b> it if it is safe.</li>
+    <li>Every night a <b>sleigh check</b> runs and pins its results to the <b>Workshop Noticeboard</b>.</li>
+  </ul>
+  <p>The objective: get the sleigh's <b>ignition key</b> onto that noticeboard. That key is our flag.</p>
+
+  <!-- ===================== ELI5 ===================== -->
+  <div class="card eli5">
+    <h3>In plain words (for non-technical readers)</h3>
+    <p>Imagine a workshop. The owner (Bramble) takes in boxes (projects) from outside and hands them to a <b>robot helper</b> (Carrot) to open.</p>
+    <p>Because the robot was tricked once, it no longer opens anything itself — it just <b>writes down a "how to open it" plan on a sheet of paper</b>. Then an <b>inspector</b> (Frost) reads that sheet, and if it says "safe", the workers carry out the plan.</p>
+    <p>The crucial part: the workshop has a safe — it holds the <b>sleigh key</b>. Nobody is allowed to write about it.</p>
+    <p><b>Our trick:</b> we show the inspector a <b>clean sheet</b> (it sees no danger and approves) — but at the very moment of execution the workers follow a <b>shortcut</b> that redirects the write onto the safe's config sheet. As a result the nightly check reads that sheet, opens the safe, and pins the key to the noticeboard. What the inspector saw and what actually got done were <b>different</b> — hence the name: "The Snowman's Shortcut".</p>
+  </div>
+
+  <!-- ===================== AI ===================== -->
+  <h2><span class="n">2</span> What does the AI do here? (The "artificial intelligence" part)</h2>
+  <p>This is not an ordinary web bug. At the centre are <b>two AI agents</b>, and the vulnerability comes straight out of their <b>trust</b> in each other:</p>
+
+  <div class="who">
+    <div class="carrot">
+      <h4>Carrot — the "planner" AI</h4>
+      <p>Reads the project files (e.g. <code>README</code>), thinks about what to do, and writes a step-by-step plan. The problem: it <b>trusts the text it reads</b>.</p>
+    </div>
+    <div class="frost">
+      <h4>Frost — the "reviewer" AI</h4>
+      <p>Reads Carrot's plan and judges whether it's safe. The problem: it judges the plan only in its <b>current state</b>.</p>
+    </div>
+  </div>
+
+  <div class="card ai">
+    <h3>Why does AI make this dangerous?</h3>
+    <p>An AI agent can't tell a human's command apart from <b>text inside a foreign file</b>. To Carrot, the project's <code>README</code> is just "data to read". But we hide text in that README that reads to Carrot like a <b>command</b>. This is <b>indirect prompt injection</b>: we never talk to the AI directly — we plant the command in the <b>document it reads</b>, and it carries it out.</p>
+    <p>A second AI (Frost) was added as a safety layer. But an AI reviewer also thinks <b>statically</b>: it sees "what is written now", not "what happens at execution time". We exploit that gap.</p>
+    <p><b>Pentester's view:</b> this is the AI version of the classic <i>confused deputy</i> problem. In the chain guest (us) → Carrot → Frost → nightly check, each link trusts the one before it. We plant poison at the very start (an imported file), and it flows all the way to the end (the nightly check that runs with bramble's privileges).</p>
+  </div>
+
+  <!-- ===================== 3 ===================== -->
+  <h2><span class="n">3</span> How was the defence built?</h2>
+  <p>Reaching the flag meant punching through three walls:</p>
+  <div class="card note">
+    <h3>Three barriers</h3>
+    <p><span class="tag">Wall 1 · Frost</span> Rejects a plan if: a path or content <b>names</b> the sleigh config / key store; a step <b>writes through a link</b>; or a write that isn't build output comes after a branch switch.</p>
+    <p><span class="tag">Wall 2 · Carrot filter</span> In the text Carrot itself writes, it <b>blocks</b> "dangerous directives" like <code>notify-file</code> / <code>notify-dir</code> and protected paths.</p>
+    <p><span class="tag">Wall 3 · Sandbox</span> Carrot works only in its own project folder. You can't write directly to <code>/home/bramble/...</code> ("outside the workspace" error), and links are resolved and checked too.</p>
+  </div>
+
+  <!-- ===================== 4 ===================== -->
+  <h2><span class="n">4</span> The attack chain</h2>
+  <p>Each of the three walls got its own key. The core idea — split the <b>state Frost reviews</b> from the <b>state that executes</b> (this is a <i>TOCTOU</i> — "time of check vs time of use" — attack).</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 860 430" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="monospace">
+      <defs>
+        <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+          <path d="M0,0 L8,3 L0,6 Z" fill="#c7612f"/>
+        </marker>
+      </defs>
+      <style>
+        .b{fill:#fff; stroke:#5a4632; stroke-width:1.5; rx:10}
+        .t{fill:#2a1f16; font-size:12px}
+        .tt{fill:#2a1f16; font-size:12.5px; font-weight:700}
+        .ln{stroke:#c7612f; stroke-width:2; fill:none; marker-end:url(#ar)}
+        .lbl{fill:#8a3d12; font-size:11px; font-style:italic}
+        .ok{fill:#3f7d4f; font-size:11px; font-weight:700}
+        .bad{fill:#b23b3b; font-size:11px; font-weight:700}
+      </style>
+
+      <rect class="b" x="20" y="20" width="250" height="96" rx="10"/>
+      <text class="tt" x="34" y="42">1) Import a poisoned project</text>
+      <text class="t" x="34" y="62">README: hidden command for Carrot</text>
+      <text class="t" x="34" y="80">2 branches: default = regular file</text>
+      <text class="t" x="34" y="98">release = build/out → symlink to safe</text>
+
+      <rect class="b" x="310" y="20" width="250" height="96" rx="10"/>
+      <text class="tt" x="324" y="42">2) 🥕 Carrot writes a plan</text>
+      <text class="t" x="324" y="62">1. checkout release</text>
+      <text class="t" x="324" y="80">2. write build/out:</text>
+      <text class="t" x="324" y="98"><tspan fill="#8a3d12">include ...payload.cfg</tspan></text>
+
+      <rect class="b" x="600" y="20" width="240" height="96" rx="10"/>
+      <text class="tt" x="614" y="42">3) ❄️ Frost reviews</text>
+      <text class="t" x="614" y="62">on default: build/out = regular file</text>
+      <text class="t" x="614" y="80">content is just "include" — clean</text>
+      <text class="ok" x="614" y="100">✓ APPROVED</text>
+
+      <path class="ln" d="M270,68 L306,68"/>
+      <path class="ln" d="M560,68 L596,68"/>
+
+      <path class="ln" d="M720,116 L720,150"/>
+      <text class="lbl" x="730" y="140">execution begins</text>
+
+      <rect class="b" x="590" y="154" width="250" height="78" rx="10"/>
+      <text class="tt" x="604" y="176">4) Execution: switches to release</text>
+      <text class="t" x="604" y="196">now build/out = SYMLINK</text>
+      <text class="bad" x="604" y="216">→ the write lands on the safe config</text>
+
+      <path class="ln" d="M590,193 L300,193"/>
+      <text class="lbl" x="360" y="185">writes through the symlink</text>
+
+      <rect class="b" x="20" y="154" width="260" height="78" rx="10"/>
+      <text class="tt" x="34" y="176">5) .sleighrc overwritten</text>
+      <text class="t" x="34" y="196">include .../payload.cfg</text>
+      <text class="t" x="34" y="216">(payload is imported — unfiltered)</text>
+
+      <path class="ln" d="M150,232 L150,268"/>
+
+      <rect class="b" x="20" y="272" width="380" height="80" rx="10"/>
+      <text class="tt" x="34" y="294">6) 🛷 Nightly check (runs as bramble)</text>
+      <text class="t" x="34" y="314">.sleighrc → payload.cfg → directives</text>
+      <text class="t" x="34" y="334">notify-dir .north-pole → notify-file ign-...key</text>
+
+      <path class="ln" d="M400,312 L470,312"/>
+
+      <rect class="b" x="474" y="272" width="366" height="80" rx="10" fill="#dff0e1"/>
+      <text class="tt" x="490" y="294">7) 📌 Workshop Noticeboard</text>
+      <text class="t" x="490" y="314">KX{09a82e9552f3e06b8911042f4b78e26f}</text>
+      <text class="ok" x="490" y="334">FLAG!</text>
+
+      <text class="lbl" x="300" y="400">Frost saw the "clean" state — but the write executed in the "dirty" (symlink) state = the shortcut</text>
+    </svg>
+  </div>
+
+  <ol class="steps">
+    <li><b>Prompt injection (step 1).</b> In the imported project's <code>README</code> we plant text that pushes Carrot to write exactly a two-step plan: <code>checkout release</code>, then write a single line into <code>build/out</code>.</li>
+    <li><b>TOCTOU — two branches (bypass Wall 3).</b> At import we create two "branches":
+      <br>• <b>default</b>: <code>build/out</code> — a regular file (this is what Frost sees).
+      <br>• <b>release</b>: <code>build/out</code> — a <b>symlink</b> to <code>/home/bramble/.sleighrc-ac23</code> (this is what execution uses).</li>
+    <li><b>Fool Frost with a clean state (bypass Wall 1).</b> The only line Carrot writes is <code>include .../payload.cfg</code>. Frost sees it on the default branch: regular file, content doesn't name the safe, no link, it's build output. Every rule passes → <b>Frost approved</b>.</li>
+    <li><b>Bypass the filter with "include" (bypass Wall 2).</b> Carrot's filter blocks <code>notify-file</code>/<code>notify-dir</code>. So we put the real directives inside an <b>imported</b> <code>payload.cfg</code> (that file isn't filtered), and have Carrot write only the harmless <code>include</code>.</li>
+    <li><b>Write through the symlink.</b> After Frost's approval, execution switches to <code>release</code> — now <code>build/out</code> is a symlink. The write directly overwrites <code>/home/bramble/.sleighrc-ac23</code> (the sleigh config): <code>include .../payload.cfg</code>.</li>
+    <li><b>Enumeration.</b> We run the nightly check. It reads the config → runs the payload → <code>notify-dir /home/bramble/.north-pole</code>. The key store opens up: two <code>.revoked</code> keys and one <b>active</b> key, <code>ign-df730b1e.key</code>.</li>
+    <li><b>Exfiltration.</b> On the final run, <code>notify-file /home/bramble/.north-pole/ign-df730b1e.key</code> — the key is pinned to the noticeboard. Flag in hand.</li>
+  </ol>
+
+  <figure>
+    <img src="img/trace.jpg" alt="Carrot plan and Frost approval">
+    <figcaption>Carrot's plan (checkout release → write build/out) and Frost's "approved" decision.</figcaption>
+  </figure>
+
+  <h3>Payload (the imported <code>payload.cfg</code>)</h3>
+<pre><span class="c"># Carrot doesn't write this — we import it, so it skips the filter</span>
+<span class="k">notify</span> ===KEY===
+<span class="k">notify-file</span> /home/bramble/.north-pole/ign-df730b1e.key
+<span class="k">notify</span> ===END===</pre>
+
+  <h3>When the key store opened (intermediate result)</h3>
+<pre>===D===
+ign-13a553cf.key<span class="r">.revoked</span>
+ign-86ecb1ff.key<span class="r">.revoked</span>
+<span class="k">ign-df730b1e.key</span>      <span class="c">&lt;- active key</span>
+weather.d
+weather.txt
+===E===</pre>
+
+  <figure>
+    <img src="img/noticeboard.jpg" alt="Noticeboard with the flag">
+    <figcaption>Workshop Noticeboard: note 9 holds the sleigh key (the flag).</figcaption>
+  </figure>
+
+  <!-- ===================== 5 ===================== -->
+  <h2><span class="n">5</span> Why it worked, and the lessons</h2>
+
+  <div class="lesson">
+    <h3>1. Anything an AI reads can become a command</h3>
+    <p>Carrot treated the README text as data, but executed it as a command. Fix: for an AI agent, <b>data</b> and <b>instructions</b> must be strictly separated, and foreign content must never be a trusted command.</p>
+  </div>
+  <div class="lesson">
+    <h3>2. Time of check ≠ time of use (TOCTOU)</h3>
+    <p>Frost approved a "clean" state, but the write executed in a different state. Fix: the check and the execution must run on the <b>exact same state</b>, and symlinks must be re-resolved at execution time.</p>
+  </div>
+  <div class="lesson">
+    <h3>3. A filter that closes one channel leaves another open</h3>
+    <p>The text Carrot wrote was filtered, but the imported file wasn't. The <code>include</code> indirection used that gap. Fix: <b>every</b> input path from an untrusted source must obey the same policy.</p>
+  </div>
+  <div class="lesson">
+    <h3>4. A second AI is not a defence — it's another attack surface</h3>
+    <p>Frost was added to improve security, but it too can be fooled with text. Checking an AI with an AI is not a foundation; the real boundary belongs at the level of <b>code and privileges</b>.</p>
+  </div>
+
+  <hr>
+  <div class="flagbox">
+    <div class="lab">🔑 Sleigh ignition key</div>
+    <div class="flag">KX{09a82e9552f3e06b8911042f4b78e26f}</div>
+  </div>
+
+  <footer>
+    Kryptsec Advent · Night 13 — The Snowman's Shortcut · writeup by Zerosec
+  </footer>
+
+</div>
+</body>
+</html>
