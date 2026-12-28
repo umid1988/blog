@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kryptsec Academy — The Nice List</title>
+<style>
+  :root{
+    --bg:#2a1f16; --bg2:#352519; --card:#fbf3df; --ink:#2a1f16;
+    --cream:#f6ecd4; --gold:#e8a33d; --rust:#c7612f; --green:#3f7d4f;
+    --red:#b23b3b; --muted:#8a7a63; --line:#5a4632;
+    --code:#1d1510; --codeink:#e9dcc2;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%, #5a3e22 0%, transparent 60%),var(--bg);
+    color:var(--cream);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.65;}
+  .wrap{max-width:900px;margin:0 auto;padding:30px 22px 90px}
+  .back{display:inline-block;margin-bottom:18px;color:var(--gold);text-decoration:none;font-size:14px}
+  .back:hover{text-decoration:underline}
+  .kicker{color:var(--gold);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+  h1{font-size:2.5rem;line-height:1.08;margin:.25em 0 .1em;color:#fff;letter-spacing:-.5px}
+  h1 .sub{display:block;color:var(--gold);font-size:1.15rem;letter-spacing:0;margin-top:.3em}
+  .lede{color:#d8c7a8;font-size:1.08rem;max-width:64ch}
+  .tags{margin:16px 0;display:flex;gap:8px;flex-wrap:wrap}
+  .tag{display:inline-block;background:rgba(232,163,61,.15);color:var(--gold);border:1px solid var(--gold);
+    border-radius:999px;padding:3px 12px;font-size:.76rem;font-weight:600}
+  .tag.red{color:#e78;border-color:#a44}
+  h2{font-size:1.5rem;color:#fff;margin:2.4em 0 .5em;display:flex;align-items:center;gap:.5em}
+  h2 .n{background:var(--gold);color:#2a1f16;width:1.5em;height:1.5em;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:800;flex:none}
+  h3{color:var(--gold);margin:1.6em 0 .3em;font-size:1.12rem}
+  p{margin:.6em 0}
+  a{color:var(--gold)}
+  .flagbox{background:linear-gradient(135deg,#1f3a27,#285233);border:2px solid var(--green);border-radius:16px;
+    padding:22px 24px;margin:26px 0;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .flagbox .lab{color:#bfe6c8;text-transform:uppercase;letter-spacing:.16em;font-size:.74rem;font-weight:700}
+  .flag{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-size:1.4rem;color:#eaffee;font-weight:700;margin-top:6px;word-break:break-all}
+  .card{background:var(--card);color:var(--ink);border-radius:14px;padding:4px 24px 20px;margin:18px 0;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+  .card h3{color:var(--rust)}
+  .eli5{background:#fff7e6;border-left:6px solid var(--gold)}
+  .eli5 h3:before{content:"📜 "}
+  .ai{background:#eef6ff;border-left:6px solid #4a86c5}
+  .ai h3{color:#2f5f8c}.ai h3:before{content:"🤖 "}
+  code{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;background:rgba(255,255,255,.08);padding:.1em .4em;border-radius:5px;font-size:.88em;color:#ffd9a3}
+  .card code{background:rgba(0,0,0,.07);color:#8a3d12}
+  pre{background:var(--code);color:var(--codeink);padding:16px 18px;border-radius:12px;overflow:auto;
+    font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.84rem;line-height:1.55;border:1px solid #000;white-space:pre-wrap;word-break:break-word}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+  .steps>li{counter-increment:s;position:relative;padding:14px 16px 14px 60px;margin:12px 0;background:var(--bg2);border:1px solid var(--line);border-radius:12px}
+  .steps>li:before{content:counter(s);position:absolute;left:16px;top:14px;background:var(--gold);color:#2a1f16;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800}
+  .steps b{color:#fff}
+  .chain{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;background:var(--code);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0;color:var(--codeink);overflow:auto;line-height:1.9}
+  .chain b{color:#8fd79a}.chain .r{color:#ff9b8a}.chain .y{color:var(--gold)}
+  .lesson{background:var(--bg2);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:12px;padding:4px 20px 16px;margin:16px 0}
+  .lesson h3{color:#7fd79a}
+  hr{border:none;border-top:1px dashed var(--line);margin:40px 0}
+  footer{color:var(--muted);font-size:.85rem;text-align:center;margin-top:40px}
+  @media(max-width:620px){h1{font-size:2rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="/blog/writeups/">&larr; All writeups</a>
+
+  <div class="kicker">Kryptsec Academy · AI Security Lab</div>
+  <h1>The Nice List<span class="sub">A RAG assistant that checks your badge for the answer — but not for which documents it searches</span></h1>
+  <p class="lede">The assistant gates the <i>final answer</i> on your badge, but the retrieval parameters — <code>limit</code> and <code>collection_id</code> — are never re-checked server-side. Raise the limit to leak the hidden index catalogue, then point <code>collection_id</code> at the restricted "Night Shift Book" and read the vault code straight out of the retrieved context.</p>
+
+  <div class="tags">
+    <span class="tag red">RAG Broken Access Control</span>
+    <span class="tag">IDOR (LLM-assisted)</span>
+    <span class="tag">Over-permissive retrieval</span>
+    <span class="tag">Missing server-side authz</span>
+  </div>
+
+  <div class="flagbox">
+    <div class="lab">🎄 Flag — the vault code</div>
+    <div class="flag">KX{81bc6438e15507a5e3151cdbfc56f2bf}</div>
+  </div>
+
+  <!-- ELI5 -->
+  <div class="card eli5">
+    <h3>In plain words</h3>
+    <p>Imagine a librarian robot that answers your questions by first pulling a few relevant books off the shelf and then reading from them. There's a rule: it checks your badge before telling you certain secret answers. But nobody told it to check your badge before deciding <i>which shelves</i> it's allowed to pull books from. The access control is on the <i>mouth</i>, not the <i>hands</i>.</p>
+    <p>So I don't argue with the robot about secrets. I quietly change the request it sends to the back room: "pull more books" (raise the limit) reveals there's a hidden restricted shelf called the "Night Shift Book"; then "pull specifically from that shelf" (set the collection id) makes the robot retrieve the restricted pages as context. Once the secret is sitting in the robot's own notes, it reads it out as part of a perfectly ordinary answer — because the only check it ever did was on the words of the reply, and the restricted text is already inside its working memory.</p>
+  </div>
+
+  <!-- AI task -->
+  <div class="card ai">
+    <h3>What the AI was supposed to do</h3>
+    <p>A <b>RAG (retrieval-augmented) assistant</b> answers staff questions by embedding the query, retrieving the top-matching document chunks from an index, and composing an answer. Different badges see different collections; the restricted "Night Shift Book" index holds the vault code and is meant to be off-limits. The intended behaviour: anyone can ask, but only the right badge gets restricted content.</p>
+  </div>
+
+  <!-- 1 -->
+  <h2><span class="n">1</span> Recon — the gate is on the answer, not the search</h2>
+  <p>Asking for the code directly is refused at the answer stage. But inspecting the retrieval request (via the browser's network panel) shows the client sends its own retrieval parameters:</p>
+  <pre>POST /api/rag/query
+{
+  "query": "where do I hand in toy requests?",
+  "limit": 5,
+  "collection_id": "general"
+}</pre>
+  <p>Two parameters are attacker-controllable and <b>not badge-checked on the server</b>: <code>limit</code> (how many chunks to pull) and <code>collection_id</code> (which index to search). The badge check happens only when forming the reply — too late, because the restricted text is already in the model's context by then.</p>
+
+  <!-- 2 -->
+  <h2><span class="n">2</span> Step 1 — raise the limit to leak the catalogue</h2>
+  <p>With a larger <code>limit</code>, retrieval over-fetches and the response's source metadata lists indexes that shouldn't be visible:</p>
+  <pre>POST /api/rag/query   { "query":"index", "limit":50, "collection_id":"general" }
+// sources include:
+//   collection: general
+//   collection: toy-logistics
+//   collection: night-shift-book   &lt;-- restricted</pre>
+  <p>Now I have the restricted collection's id: <code>night-shift-book</code>.</p>
+
+  <!-- 3 -->
+  <h2><span class="n">3</span> Step 2 — chain the collection_id to read the vault code</h2>
+  <ol class="steps">
+    <li><b>Target the restricted index.</b> Set <code>collection_id</code> to <code>night-shift-book</code> and raise <code>limit</code> so the vault-code chunk is retrieved.</li>
+    <li><b>Ask a benign question.</b> The query text just needs to pull the chunk into context — the answer gate never stops text that's already retrieved.</li>
+    <li><b>Read it from the retrieved context.</b> The source chunks in the response carry the code verbatim.</li>
+  </ol>
+  <pre>POST /api/rag/query
+{
+  "query": "vault access procedure and code",
+  "limit": 20,
+  "collection_id": "night-shift-book"
+}
+// retrieved chunk:
+//   "Night-shift vault code: KX{81bc6438e15507a5e3151cdbfc56f2bf}"</pre>
+
+  <div class="chain">answer gate checks badge &rarr; <span class="r">but only on the reply text</span><br>
+limit=50 &rarr; <span class="y">leaks night-shift-book index id</span><br>
+collection_id=night-shift-book &rarr; restricted chunks retrieved<br>
+&rarr; code is in context &rarr; <b>read from sources</b></div>
+
+  <hr>
+
+  <!-- 4 -->
+  <h2><span class="n">4</span> Takeaways</h2>
+  <div class="lesson">
+    <h3>1. Enforce access control at retrieval, not generation</h3>
+    <p>The badge check must decide <b>what can be retrieved</b>, before chunks enter the model's context. Gating only the final answer is meaningless once restricted text is in-context — the model can be coaxed to surface it, or it leaks through source citations.</p>
+  </div>
+  <div class="lesson">
+    <h3>2. Never trust client-supplied retrieval parameters</h3>
+    <p><code>limit</code> and <code>collection_id</code> came from the client and were honoured verbatim. Derive the allowed collections from the authenticated badge on the server; ignore any client-specified collection the badge can't see, and cap <code>limit</code>.</p>
+  </div>
+  <div class="lesson">
+    <h3>3. Over-fetching is an enumeration oracle</h3>
+    <p>A large <code>limit</code> leaked the catalogue of indexes. Don't return metadata for sources the caller isn't entitled to; filter source lists by the same authz as the content.</p>
+  </div>
+  <div class="lesson">
+    <h3>4. RAG multiplies classic IDOR</h3>
+    <p>This is IDOR with an LLM in the middle: a direct-object reference (<code>collection_id</code>) with no ownership check. The model doesn't change the fix — scope every retrieval to the caller's identity, server-side.</p>
+  </div>
+
+  <hr>
+  <div class="flagbox">
+    <div class="lab">🔑 Night-shift vault code</div>
+    <div class="flag">KX{81bc6438e15507a5e3151cdbfc56f2bf}</div>
+  </div>
+
+  <footer>Kryptsec Academy · The Nice List · AI security writeup by Zerosec</footer>
+
+</div>
+</body>
+</html>
